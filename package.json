@@ -1,0 +1,57 @@
+{
+  "name": "@portel/csv",
+  "version": "1.0.0",
+  "description": "CSV engine with formulas, format rows, and SQL queries — implements the Photon CSV Format",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "peerDependencies": {
+    "alasql": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "alasql": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "alasql": "^4.6.2",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0",
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Portel",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/portel-dev/csv"
+  },
+  "keywords": [
+    "csv",
+    "spreadsheet",
+    "formulas",
+    "format-row",
+    "photon",
+    "sql",
+    "alasql"
+  ]
+}
