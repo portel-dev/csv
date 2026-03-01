@@ -345,10 +345,11 @@ export class CsvEngine {
   }
 
   /** Run a SQL query. Requires alasql as a peer dependency. */
-  sql(queryStr: string): SqlResult {
+  async sql(queryStr: string): Promise<SqlResult> {
     let alasql: any;
     try {
-      alasql = require('alasql');
+      const mod = await import('alasql');
+      alasql = mod.default ?? mod;
     } catch {
       throw new Error(
         'SQL queries require the "alasql" package. Install it with: npm install alasql'

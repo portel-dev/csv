@@ -349,23 +349,23 @@ describe('schema', () => {
 });
 
 describe('sql', () => {
-  it('runs SQL queries', () => {
+  it('runs SQL queries', async () => {
     const engine = CsvEngine.fromCSV(SAMPLE_CSV);
-    const result = engine.sql('SELECT * FROM data WHERE Age > 25');
+    const result = await engine.sql('SELECT * FROM data WHERE Age > 25');
     expect(result.count).toBe(2);
     expect(result.result[0].Name).toBe('Alice');
     expect(result.columnMeta).toHaveLength(3);
   });
 
-  it('supports aggregation', () => {
+  it('supports aggregation', async () => {
     const engine = CsvEngine.fromCSV(SAMPLE_CSV);
-    const result = engine.sql('SELECT COUNT(*) as cnt FROM data');
+    const result = await engine.sql('SELECT COUNT(*) as cnt FROM data');
     expect(result.result[0].cnt).toBe(3);
   });
 
-  it('supports ORDER BY', () => {
+  it('supports ORDER BY', async () => {
     const engine = CsvEngine.fromCSV(SAMPLE_CSV);
-    const result = engine.sql('SELECT Name FROM data ORDER BY Age DESC');
+    const result = await engine.sql('SELECT Name FROM data ORDER BY Age DESC');
     expect(result.result[0].Name).toBe('Charlie');
   });
 });

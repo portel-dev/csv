@@ -1,6 +1,6 @@
 {
   "name": "@portel/csv",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "CSV engine with formulas, format rows, and SQL queries — implements the Photon CSV Format",
   "type": "module",
   "main": "dist/index.js",
