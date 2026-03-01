@@ -247,6 +247,7 @@ describe('query', () => {
     expect(result.matchCount).toBe(2);
     expect(result.data[0][0]).toBe('Alice');
     expect(result.data[1][0]).toBe('Charlie');
+    expect(result.columnMeta).toHaveLength(3);
   });
 
   it('respects limit', () => {
@@ -353,6 +354,7 @@ describe('sql', () => {
     const result = engine.sql('SELECT * FROM data WHERE Age > 25');
     expect(result.count).toBe(2);
     expect(result.result[0].Name).toBe('Alice');
+    expect(result.columnMeta).toHaveLength(3);
   });
 
   it('supports aggregation', () => {

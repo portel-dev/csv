@@ -46,6 +46,7 @@ export interface QueryResult {
   table: string;
   data: string[][];
   headers: string[];
+  columnMeta: ColumnMeta[];
   message: string;
   matchCount: number;
 }
@@ -53,6 +54,7 @@ export interface QueryResult {
 /** Result from a SQL operation */
 export interface SqlResult {
   result: any;
+  columnMeta: ColumnMeta[];
   count: number;
   message: string;
 }

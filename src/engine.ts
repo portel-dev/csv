@@ -338,6 +338,7 @@ export class CsvEngine {
       table,
       data: filteredData,
       headers: [...this.headers],
+      columnMeta: this.columnMeta.map(m => ({ ...m })),
       message: `Found ${matching.length} row(s) matching "${where}"`,
       matchCount: matching.length,
     };
@@ -359,6 +360,7 @@ export class CsvEngine {
     const result = alasql(rewritten, [rows]);
     return {
       result,
+      columnMeta: this.columnMeta.map(m => ({ ...m })),
       count: Array.isArray(result) ? result.length : 1,
       message: `Query returned ${Array.isArray(result) ? result.length : 1} result(s)`,
     };
